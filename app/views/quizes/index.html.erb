@@ -56,6 +56,26 @@
     </div>
   </div>
 
+  <% tokuteis = Tokutei.where(tokutei_id: nil) %>
+  <% if tokuteis.load.any? %>
+    <div class="card mb-4 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title fw-bold text-center mb-3"><%= strip_tags(t('navbar.tokutei')) %></h5>
+
+        <div class="row g-2">
+          <% tokuteis.each do |tokutei| %>
+            <% title = get_content(tokutei, current_user.lang_id) if current_user.lang_id.present? && current_user.lang_id != 'JP' %>
+            <div class="col-12 col-md-6">
+              <%= link_to strip_tags(title.presence || tokutei.title).strip,
+                    tokutei_contents_path(id: tokutei.id),
+                    class: 'btn btn-outline-dark rounded-0 w-100 text-wrap' %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
   <!-- ===================== -->
   <!-- Genre -->
   <!-- ===================== -->

@@ -33,7 +33,7 @@
                     <% if user.profile.jp_school_name.present? %>
                       <%= school_type_array(user.profile.jp_school_type) %> / <%= school_end_array(user.profile.jp_school_end) %>
                     <% else %>
-                      <%= user.profile.school_type %> / <%= user.profile.school_end %>
+                      <%= school_type_array(user.profile.school_type) %> / <%= school_end_array(user.profile.school_end) %>
                     <% end %>
                   </td>
                   <td class="text-end text-nowrap fw-bold"><%= @stud_rates[user.id] %>%</td>

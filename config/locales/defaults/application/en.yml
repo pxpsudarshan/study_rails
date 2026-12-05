@@ -119,6 +119,15 @@ en:
         we_need_your_current_password_to_confirm_your_changes: we need your current password to confirm your changes
       form:
         sign_up: Student Sign up
+        title: Create a student account
+        select_language: Select your native language
+        review: Review your details
+      confirm:
+        title: Review your details
+        send_email: Submit
+        edit: Back
+        expired: Your confirmation has expired. Please enter your details again.
+        reenter_password: Please re-enter your password after editing your details.
       signed_up: Welcome! You have signed up successfully.
       signed_up_but_inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
       signed_up_but_locked: You have signed up successfully. However, we could not sign you in because your account is locked.
@@ -608,6 +617,7 @@ en:
     kanji_table:      'Kanji'
     vocab_genre:      'Genre'
     vocab_table:      'Vocab'
+    subscription:     'Subscription'
 
   feature:
     parts:            'Parts'
@@ -638,7 +648,7 @@ en:
     save:             'Save'
     copy:             '<i class="fas fa-file-alt"></i> Copy'
     back:             'Back'
-    next:             'Next'  
+    next:             'Next'
     cancel:           'Cancel'
     create:           'Create'
     'yes':            'Yes'
@@ -700,7 +710,27 @@ en:
     success_completed:  'Completed without error.'
     check_email:      'We sent a confirmation mail to you. Please read the instructions on that mail to complete the email verification.'
     verify_email_text:  'Please click the link below to verify your email address.'
+    no_reply_notice: 'This is an automated email. Please do not reply directly to this message.'
     trial_ended:       'Trial period is ended.'
+
+  layouts:
+    devise:
+      specification:  'FileLayout'
+  exception:
+    save_error:       'An error occurred while registering the master data.'
+    save_error:       'An error occurred while registering the master data.'
+    delete_error:     'An error occurred while deleting the master data.'
+    invalid_date:     'The format is invalid.'
+    invalid_password: 'must contain at least one uppercase letter, one lowercase letter, and one digit.'
+    create_error:     'An error occurred while creating the record.'
+  display_condition:
+    number:           "Display by number"
+    search:           "Search"
+
+  time:
+    formats:
+      only_time: "%H:%M"
+      kintone_job: '%Y/%m/%d %H:%M:%S'
 
   page_title:
     users:
@@ -723,6 +753,7 @@ en:
     specified_commercial: "Legal Notice"
 
   quizes:
+    start: "Start Quiz"
     title: Select Quiz
 
     learning_history:
@@ -748,6 +779,31 @@ en:
     genre:
       title: "Genre"
       empty: "Empty"
+
+  email_verification:
+    sender_notice: "Your verification email will arrive from <strong>%{sender}</strong>"
+    eyebrow: ONE MORE STEP
+    title: Check your inbox
+    description: Open your verification email and follow the link to confirm your email address.
+    recipient: Your email address
+    step_open: Find the verification email in your inbox.
+    step_verify: Open the link in the email to verify your address.
+    help_title: Can't find the email?
+    help_body: Check your spam or junk folder. If you just signed up, allow a few minutes for the email to arrive.
+    sign_in: Back to sign in
+    link_hint: Email verification is completed using the link in your email.
+    resend: Resend verification email
+    resend_hint: You can request another email once every 60 seconds.
+    sign_in_to_resend: Sign in to request another verification email.
+    resent: A verification email has been sent. Please check your inbox.
+    cooldown: Please wait 60 seconds between verification emails.
+    send_failed: We couldn't send the email. Please try again shortly.
+    language: Language
+    change_email: Change email address
+    change_email_hint: Enter the correct email address. We will send a new verification link.
+    save_email: Save and send verification email
+    back: Back to verification
+    back_to_login: Back to login
 
   devise:
     failure:
@@ -795,6 +851,8 @@ en:
 
   sidebar:
     learn: "Learn"
+    expand: "Open menu"
+    collapse: "Close menu"
     track: "Track"
     career: "Career"
     recruitment: "Recruitment"
@@ -802,3 +860,29 @@ en:
     progress: "Progress"
     navigation: "Main navigation"
     menu: "Menu"
+
+  home:
+    welcome: "Hello, %{name}"
+    intro: Keep learning Japanese at your own pace.
+    progress: Your learning progress
+    progress_details: View progress →
+    studying: Studying
+    learned: Learned
+    learned_ratio: Cards learned
+    empty: Start learning vocabulary and save words you want to remember to My Cards.
+    start: Start learning vocabulary
+    review: Review my cards
+    learn: Start learning
+    vocab_hint: Learn words through hiragana
+    native_hint: Learn Japanese from your native language
+    kanji_hint: Learn kanji readings and meanings
+    parts_hint: Explore kanji through their parts
+    conversation_hint: Practice conversations for different situations
+    quiz_hint: Check your understanding with quizzes
+    materials: Browse materials
+    jlpt: By JLPT level
+    genres: Vocabulary by topic
+
+  vocab_lookup:
+    empty: No matching vocabulary found.
+    error: Vocabulary lookup failed. Please select the text again.

@@ -9,18 +9,9 @@ class VocabGenresController < ApplicationController
     # Parents (root genres) for the given title
     @root_genre = VocabGenre.find(@id)
     @selected_genre = child_id.present? ? VocabGenre.find(child_id) : @root_genre
-    parent = @selected_genre
 
     ids = []
     sub_ids = []
-
-    table_ids = []
-    table_ids << parent.id
-    while id = table_ids.shift
-      vg = VocabGenre.find(id)
-      ids += vg.vocab_genre_contents.where(hide_flg: false).pluck(:vocab_table_id)
-      table_ids += vg.sub_genres.where(hide_flg: false).pluck(:id)
-    end
 
     table_ids = []
     table_ids << @id
@@ -33,6 +24,14 @@ class VocabGenresController < ApplicationController
 
     # A selected child must belong to the requested genre tree.
     raise ActiveRecord::RecordNotFound unless @selected_genre.id == @root_genre.id || sub_ids.include?(@selected_genre.id)
+
+    table_ids = []
+    table_ids << @selected_genre.id
+    while id = table_ids.shift
+      vg = VocabGenre.find(id)
+      ids += vg.vocab_genre_contents.where(hide_flg: false).pluck(:vocab_table_id)
+      table_ids += vg.sub_genres.where(hide_flg: false).pluck(:id)
+    end
 
     # Children for the select (unique rows, stable order)
     @children = VocabGenre.where(id: sub_ids).select(:title, :sort, :id).order(:sort, :title)

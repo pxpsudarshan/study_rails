@@ -91,6 +91,15 @@ ja:
     registrations:
       form:
         sign_up:      '学生用のアカウント登録'
+        title: 学生用アカウントを作成
+        select_language: 母国語を選択してください
+        review: 入力内容を確認
+      confirm:
+        title: 入力内容の確認
+        send_email: 仮登録
+        edit: 戻る
+        expired: 確認の有効期限が切れました。もう一度入力してください。
+        reenter_password: 修正後、パスワードをもう一度入力してください。
     shared:
       links:
         back: 戻る
@@ -180,8 +189,8 @@ ja:
     select_photo:     '写真を選択'
     prefer_image_format: 'JPG / PNG（推奨：長方形）'
 
-  select:           
-      visa_type:           
+  select:
+      visa_type:
         1:   '留学'
         2:   '特定活動'
         3:   '技術・人文知識・国際業務'
@@ -208,7 +217,7 @@ ja:
         14:  '建設・土木・電気工事の職業'
         15:  '運搬・清掃・包装・選別等の職業'
 
-      industries:           
+      industries:
         0:   '全て'
         1:   ' 農業・林業'
         2:   ' 漁業'
@@ -229,13 +238,13 @@ ja:
         17:  ' 複合サービス事業'
         18:  ' サービス業（その他）'
         19:  ' 公務（政府・地方自治体）'
-      toeic:           
+      toeic:
         1:  '600以上'
         2:  '650以上'
         3:  '700以上'
         4:  '800以上'
         5:  '900以上'
-        6:  '950以上'  
+        6:  '950以上'
       kokusekis:
         1:  "🇦🇫 アフガニスタン"
         2:  "🇦🇱 アルバニア"
@@ -429,7 +438,7 @@ ja:
         190: "🇾🇪 イエメン"
         191: "🇿🇲 ザンビア"
         192: "🇿🇼 ジンバブエ"
-      langs:           
+      langs:
         EN: '🇬🇧 英語'
         JP: '🇯🇵 日本語'
         RU: '🇷🇺 ロシア語'
@@ -450,7 +459,7 @@ ja:
         TR: "🇹🇷 トルコ語"
         TH: "🇹🇭 タイ語"
         FA: "🇮🇷 ペルシア語"
-      second_langs:           
+      second_langs:
         1:  '🇨🇳 中国語'
         2:  '🇫🇷 フランス語'
         3:  '🇪🇸 スペイン語'
@@ -471,30 +480,30 @@ ja:
         18: '🇰🇭 クメール語（カンボジア）'
         19: '🇹🇭 タイ語'
         20: '🇵🇭 タガログ語'
-      school_end:           
+      school_end:
         1:  '卒業'
         2:  '中退'
         3:  '休学'
         4:  '卒業予定'
-      language_level:           
+      language_level:
         1:  '初級レベル'
         2:  '日常会話レベル'
         3:  'ビジネスレベル'
         4:  'ネイティブレベル'
-      work_country:           
+      work_country:
         1:  '日本'
         2:  '母国'
         3:  'その他'
-      sex:           
+      sex:
         1:  '男性'
         2:  '女性'
-      school_type:           
+      school_type:
         1:  '大学(博士)'
         2:  '大学(修士)'
         3:  '大学(学部)'
         4:  '専門学校'
         5:  '高校'
-      prefectures:           
+      prefectures:
         1:  '北海道'
         2:  '青森県'
         3:  '岩手県'
@@ -544,13 +553,13 @@ ja:
         47: '沖縄県'
         48: '海外'
 
-  placeholder:           
+  placeholder:
     sei:              '姓'
     mei:              '名'
     sei_kana:         '姓カナ'
     mei_kana:         '名カナ'
     no_photo:         '写真なし'
-    image_type:       'JPG / PNG が使用できます'  
+    image_type:       'JPG / PNG が使用できます'
     school_senko:     '例）語学、工学、経済'
     school_name:      '例）〇〇学校、〇〇専門学校'
     desired_job_type: '例）システムエンジニア、インフラエンジニア など'
@@ -591,6 +600,7 @@ ja:
     vocab_table:      '語彙'
     channel:          'チャンネル'
     block_ip:         'ブロックIP'
+    subscription:     'サブスクリプション'
 
   feature:
     parts:            'パーツ'
@@ -696,6 +706,7 @@ ja:
     select_file:        'ファイルを選択してください。'
     check_email:        '確認メールを送信しました。メールを開いて、登録手続きを完了してください。<br /><br />A confirmation email has been sent. Open it and complete your registration.'
     verify_email_text:  '以下のURLでメールアドレスをご確認してください。'
+    no_reply_notice: 'このメールは送信専用です。直接ご返信いただいてもお答えできませんので、あらかじめご了承ください。'
     trial_ended:        'お試し期間は終了しました。'
 
   layouts:
@@ -736,6 +747,7 @@ ja:
     specified_commercial: "特定商取引法に基づく表示"
 
   quizes:
+    start: "クイズ開始"
     title: クイズを選択
 
     learning_history:
@@ -761,6 +773,31 @@ ja:
     genre:
       title: "ジャンル"
       empty: "未設定"
+
+  email_verification:
+    sender_notice: "<strong>%{sender}</strong> から確認メールが届きます。"
+    eyebrow: あと少しで完了です
+    title: メールをご確認ください
+    description: 確認メールに記載されたリンクを開いて、メールアドレスの確認を完了してください。
+    recipient: ご登録のメールアドレス
+    step_open: 受信トレイで確認メールを探します。
+    step_verify: メール内のリンクを開いて確認を完了します。
+    help_title: メールが見つからない場合
+    help_body: 迷惑メールフォルダもご確認ください。登録直後の場合は、メールが届くまで数分かかることがあります。
+    sign_in: ログイン画面へ戻る
+    link_hint: メールアドレスの確認には、メール内のリンクをご利用ください。
+    resend: 確認メールを再送する
+    resend_hint: 確認メールは60秒ごとに再送できます。
+    sign_in_to_resend: 確認メールの再送にはログインが必要です。
+    resent: 確認メールを送信しました。受信トレイをご確認ください。
+    cooldown: 確認メールの再送は60秒以上あけてお試しください。
+    send_failed: メールを送信できませんでした。しばらくしてからもう一度お試しください。
+    language: 表示言語
+    change_email: メールアドレスを変更する
+    change_email_hint: 正しいメールアドレスを入力してください。新しい確認リンクを送信します。
+    save_email: 保存して確認メールを送信
+    back: メール確認画面に戻る
+    back_to_login: ログイン画面へ戻る
 
   devise:
     failure:
@@ -808,6 +845,8 @@ ja:
 
   sidebar:
     learn: "学習"
+    expand: "メニューを開く"
+    collapse: "メニューを閉じる"
     track: "学習記録"
     career: "キャリア"
     recruitment: "採用"
@@ -815,3 +854,29 @@ ja:
     progress: "学習の進捗"
     navigation: "メインナビゲーション"
     menu: "メニュー"
+
+  home:
+    welcome: "%{name}さん、こんにちは"
+    intro: 今日も、自分のペースで日本語を学びましょう。
+    progress: あなたの学習状況
+    progress_details: 学習の進捗を見る →
+    studying: 学習中
+    learned: 習得済み
+    learned_ratio: マイカードの習得率
+    empty: まずは語彙を学んで、覚えたい言葉をマイカードに登録しましょう。
+    start: 語彙の学習を始める
+    review: マイカードを復習する
+    learn: 学習を始める
+    vocab_hint: ひらがなから言葉を学ぶ
+    native_hint: 母国語から日本語を学ぶ
+    kanji_hint: 漢字の読み方と意味を学ぶ
+    parts_hint: 部品から漢字を学ぶ
+    conversation_hint: 場面別の会話を学ぶ
+    quiz_hint: クイズで理解度を確かめる
+    materials: 教材から選ぶ
+    jlpt: JLPTレベル別
+    genres: 分野別の語彙
+
+  vocab_lookup:
+    empty: 一致する語彙が見つかりませんでした。
+    error: 語彙を検索できませんでした。もう一度選択してください。

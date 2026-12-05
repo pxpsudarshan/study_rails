@@ -1,8 +1,4 @@
 module SidebarHelper
-  def admin_content?
-    controller_path.start_with?('admin/') || %w(kaisha/comps kaisha/users kaisha/progress).include?(controller_path)
-  end
-
   def show_app_sidebar?
     (current_user.present? || current_comp.present?) && controller_name != 'mains' && action_name != 'new_user'
   end
@@ -17,11 +13,13 @@ module SidebarHelper
       management.unshift(['navbar.comp', kaisha_comps_path, 'building']) if current_comp.access_type != Comp::ACCESS_TYPE::OTHER
       groups << [strip_tags(t('navbar.master')), management]
     else
-      groups = [[t('sidebar.learn'), [
+      groups = [[nil, [
         ['sidebar.dashboard', menus_path, 'home'], ['feature.vocab_hiragana', gois_path, 'book'],
         ['feature.vocab_native', foreigns_path, 'language'], ['feature.kanji', kanjis_path, 'font'],
         ['feature.parts', parts_path, 'puzzle-piece'], ['feature.mycard', vocab_mycards_path, 'clone'],
-        ['feature.quiz', quizes_path, 'question-circle'], ['video_learning.title', video_lessons_path, 'play-circle']
+        ['feature.quiz', quizes_path, 'question-circle'],
+        ['feature.conversation', specified_conversations_path, 'comments'],
+        ['video_learning.title', video_lessons_path, 'play-circle']
       ]], [t('sidebar.track'), [['sidebar.progress', charts_path, 'chart-line']]],
         [t('sidebar.career'), [['navbar.job', jobs_path, 'briefcase'], ['navbar.store', new_store_path, 'book-open'], ['navbar.profile', profile_user_path(current_user), 'user']]]]
       if current_user.access_type != User::ACCESS_TYPE::USER
@@ -38,7 +36,7 @@ module SidebarHelper
     groups
   end
 
-  def sidebar_link(label, path, icon, method: :get)
+  def sidebar_link(label, path, icon, method: :get, **html_options)
     # Match nested actions as well as the collection page, without matching sibling controllers.
     base = path.sub(%r{/new\z}, '')
     active = request.path == path || request.path == base || request.path.start_with?("#{base}/")
@@ -46,6 +44,8 @@ module SidebarHelper
     label = strip_tags(t(label)).strip
     active = false unless method == :get
     content = content_tag(:i, '', class: "fas fa-#{icon} fa-fw", aria: { hidden: true }) + content_tag(:span, label)
-    link_to content, path, class: "nav-link d-flex align-items-center gap-3 rounded-0 px-3 py-2 mb-1#{' active' if active}", method: method, title: label, aria: { label: label, current: ('page' if active) }
+    options = { class: "nav-link d-flex align-items-center rounded-0 mb-1#{' active' if active}", title: label, aria: { label: label, current: ('page' if active) } }
+    options[:method] = method unless method == :get
+    link_to content, path, options.merge(html_options)
   end
 end
