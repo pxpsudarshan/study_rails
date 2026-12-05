@@ -874,3 +874,7 @@ ja:
     materials: 教材から選ぶ
     jlpt: JLPTレベル別
     genres: 分野別の語彙
+
+  vocab_lookup:
+    empty: 一致する語彙が見つかりませんでした。
+    error: 語彙を検索できませんでした。もう一度選択してください。

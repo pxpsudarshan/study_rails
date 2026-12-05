@@ -6,8 +6,6 @@
       You need at least 1 question to start the quiz.
     </div>
     <% else %>
-      <% question_texts = @datas.to_h { |question| [question.id, question.content.to_s.html_safe] } %>
-      <% linked_questions = link_vocab_texts(question_texts) %>
       <% @datas.each_with_index do |data, index| %>
         <% if data.tokutei_answers.where(correct_flg: true).present? %>
           <% correct_answer = data.tokutei_answers.where(correct_flg: true).first %>
@@ -23,7 +21,7 @@
                <%= "Question #{index+1} of #{@total_count}" %>
               </h5>
             </div>
-              <div class="grid text-center d-flex flex-column align-items-center gap-2">
+              <div class="grid text-center d-flex flex-column align-items-center gap-2" data-vocab-lookup>
                 <h1 style="position: absolute; top: 110px; left: 50%; transform: translateX(-50%);">
                   <i class="correct color-green fas fa-thumbs-up"></i>
                 </h1>
@@ -31,11 +29,12 @@
                   <%= index + 1 %>
                 </h1>
                 <h2>
-                  <%= linked_questions.fetch(data.id) %>
+                  <span data-vocab-source><%= data.content.to_s.html_safe %></span>
                   <br />
                   <%= content_tag :span, "(#{question_nation(data)})", class: "hiraText d-none" %>
                   <br/>
                 </h2>
+                <%= render "shared/vocab_lookup_results" %>
               </div>
                 <%= image_tag get_image(data.image) if data.image_flg %>
               <div class="d-flex">

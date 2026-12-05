@@ -11,58 +11,76 @@ $nprogress-color: #ff0000
 @import "nprogress"
 @import "nprogress-bootstrap"
 
-.vocab-popover-trigger
-  display: inline
-  padding: 0
-  border: 0
-  background: transparent
-  color: inherit
-  font: inherit
-  text-decoration: underline
-  cursor: pointer
+[data-vocab-source]
+  cursor: text
+  user-select: text
 
-.vocab-popover
-  position: fixed
-  z-index: 1070
-  width: 13rem
-  height: 160px
-  max-width: calc(100vw - 16px)
-  max-height: calc(100vh - 16px)
-  overflow-x: hidden
+.vocab-lookup-popover
+  --bs-popover-max-width: calc(100vw - 1.5rem)
+  --bs-popover-body-padding-x: .5rem
+  --bs-popover-body-padding-y: .5rem
+
+.vocab-lookup-list
+  max-height: 45vh
   overflow-y: auto
   overflow-wrap: anywhere
+  padding: .25rem .375rem .5rem
+  text-align: center
+
+.vocab-lookup-entry
+  width: 13rem
+  max-width: 100%
   padding: .75rem 1rem
   border: 1px solid #9b7a3f
-  border-radius: 0
   background: var(--bs-body-bg, #fff)
   color: var(--bs-body-color, #212529)
   box-shadow: 2px 3px 0 rgba(116, 89, 39, .3), 0 5px 12px rgba(41, 37, 30, .18)
-  font-size: .875rem
-  text-align: center
 
-  @media (prefers-reduced-motion: no-preference)
-    &.vocab-popover-opening
-      animation: vocab-popover-open 180ms ease-out
+  & + &
+    margin-top: .625rem
 
-@keyframes vocab-popover-open
-  from
-    opacity: 0
-    transform: scale(.96)
-  to
-    opacity: 1
-    transform: scale(1)
-
-.vocab-popover-word
+.vocab-lookup-word
   display: block
-  margin-top: .5rem
   padding: .25rem 0
-  border-top: 1px solid var(--bs-border-color, #ccc)
   color: inherit
   font-size: 1.75rem
+  line-height: 1.3
+  text-underline-offset: .15em
 
-.vocab-popover-meaning
+.vocab-lookup-reading
+  padding-bottom: .5rem
+  border-bottom: 1px solid var(--bs-border-color, #ccc)
+
+.vocab-lookup-meaning
   padding-top: .5rem
   border-top: 1px solid var(--bs-border-color, #ccc)
+  line-height: 1.5
+
+.vocab-lookup-hover
+  position: fixed
+  z-index: 1000
+  pointer-events: none
+  display: grid
+  place-content: center
+  white-space: nowrap
+  background: var(--bs-body-bg, #fff)
+  border-radius: .65rem
+  box-shadow: 0 0 0 3px var(--bs-body-bg, #fff), 0 0 0 4px rgba(0, 0, 0, .12), 0 6px 14px rgba(0, 0, 0, .28)
+  transform: scale(1.16)
+
+.vocab-lookup-hover[hidden]
+  display: none
+
+.vocab-lookup-selection span
+  position: fixed
+  z-index: 1000
+  pointer-events: none
+  background: color-mix(in srgb, Highlight 35%, transparent)
+  transform-origin: left center
+
+@media (pointer: coarse)
+  [data-vocab-source]
+    line-height: 1.7
 
 .nopadding th, .nopadding td
   padding: 0px !important

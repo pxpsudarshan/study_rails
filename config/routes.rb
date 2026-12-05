@@ -212,6 +212,8 @@ Rails.application.routes.draw do
   resources :vocab_genres do
   end
 
+  get "vocab_lookup", to: "vocab_lookup#index"
+
   resources :quizes do
     collection do
       get :period

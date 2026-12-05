@@ -880,3 +880,7 @@ en:
     materials: Browse materials
     jlpt: By JLPT level
     genres: Vocabulary by topic
+
+  vocab_lookup:
+    empty: No matching vocabulary found.
+    error: Vocabulary lookup failed. Please select the text again.

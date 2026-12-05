@@ -17,12 +17,14 @@
                .map { |audio| [audio, get_content(audio, @selected_language)] }
                .take_while { |_audio, text| text.present? }
                .to_h %>
-          <% conversation_lines = link_vocab_texts(conversation_lines) if @selected_language.blank? && conversation_lines.present? %>
 
           <% if conversation_lines.present? %>
             <% conversation_lines.each do |audio, text| %>
-              <li class="list-group-item dropdown-item" style="<%= audio.customer_flg ? 'text-align: end; background-color: #e9f5ff;' : '' %>">
-                <h6 class="text-wrap text-break js-conversation"><%= text %></h6>
+              <li class="list-group-item dropdown-item" data-vocab-lookup style="<%= audio.customer_flg ? 'text-align: end; background-color: #e9f5ff;' : '' %>">
+                <div class="js-conversation">
+                  <h6 class="text-wrap text-break" <%= "data-vocab-source" if @selected_language.blank? %>><%= text %></h6>
+                  <%= render "shared/vocab_lookup_results" if @selected_language.blank? %>
+                </div>
                 <audio controls>
                   <source src="<%= get_media(audio, @selected_language) %>" type="audio/mpeg" />
                 </audio>
